@@ -55,7 +55,7 @@ test.before(async () => {
   compSrv = companion.start({
     listNotes: () => [{ id: 'n1', title: 't' }],
     addNote: (n) => ({ id: 'c1', ...n }),
-    sessionInfo: () => ({ user: 'pallavi', token: state.flags['17'] }),
+    sessionInfo: () => ({ user: 'analyst', token: state.flags['17'] }),
     openPath: () => {},
     log,
   });
