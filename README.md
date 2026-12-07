@@ -67,7 +67,7 @@ Pushing a tag such as `v1.0.2` makes GitHub Actions build every installer and pu
 
 ## Play in three steps
 
-| | |
+| Step | What to do |
 |:---:|---|
 | **1** | **Sign in** as `pallavi`. The app has "remembered" the password for you, which is itself a finding. |
 | **2** | **Open Challenges** in the sidebar and pick one. Filter by Easy, Medium or Hard. Each card has a goal and a hint. |
