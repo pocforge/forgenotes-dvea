@@ -60,8 +60,8 @@ jobs:
           body: |
             ForgeNotes, a damn vulnerable Electron app by PoCForge. **Install it only in a throwaway VM.**
 
-            - Windows: `ForgeNotes-*-win-x64.exe` (installer) or `.msi`
-            - macOS: `.dmg` (unsigned: right-click > Open the first time)
+            - Windows: `ForgeNotes-win-x64.exe` (installer) or `.msi`
+            - macOS: `.dmg` for Intel and Apple silicon (unsigned: right-click > Open the first time)
             - Linux: `.AppImage` (chmod +x) or `.deb`
 
             The installers are unsigned on purpose. Windows SmartScreen will warn: choose More info > Run anyway.
