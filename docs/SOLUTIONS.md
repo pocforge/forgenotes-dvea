@@ -2,7 +2,7 @@
 
 > Spoilers. Try each challenge first. Every payload below only targets ForgeNotes running in your own VM.
 
-In an installed app, `attacker/` means the copy in the data folder, `<data>/attacker/`. Sign in as `pallavi`. Paths below say `<data>` for the app's data folder. You'll find it in **Settings → Data**, or in DevTools with `forge.dataDir`.
+In an installed app, `attacker/` means the copy in the data folder, `<data>/attacker/`. Sign in as `analyst`. Paths below say `<data>` for the app's data folder. You'll find it in **Settings → Data**, or in DevTools with `forge.dataDir`.
 
 ---
 
