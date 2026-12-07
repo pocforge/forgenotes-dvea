@@ -18,7 +18,7 @@
     "pack:asar": "npx --yes @electron/asar pack . dist/app.asar",
     "dist": "electron-builder --publish never",
     "dist:win": "electron-builder --win nsis msi --publish never",
-    "dist:mac": "electron-builder --mac dmg --publish never",
+    "dist:mac": "electron-builder --mac dmg --universal --publish never",
     "dist:linux": "electron-builder --linux AppImage deb --publish never"
   },
   "devDependencies": {
