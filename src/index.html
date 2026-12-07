@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- [C01] no Content-Security-Policy at all -->
+  <title>ForgeNotes</title>
+  <link rel="stylesheet" href="app.css">
+  <!-- [C27] third-party analytics over plain HTTP, no integrity check, in a window with Node -->
+  <script src="http://127.0.0.1:41415/cdn/analytics.js"></script>
+</head>
+<body>
+  <!-- Login -->
+  <div id="login" class="login" hidden>
+    <form id="login-form" class="login-box">
+      <div class="brand big">
+        <img src="pf-mark.png" alt="" width="36" height="36">
+        <div>
+          <div class="word"><span class="poc">PoC</span><span class="forge">Forge</span></div>
+          <div class="app">ForgeNotes</div>
+        </div>
+      </div>
+      <h1>Sign in</h1>
+      <label>Username<input id="login-user" class="in" autocomplete="username"></label>
+      <label>Password<input id="login-pass" class="in" type="password" autocomplete="current-password"></label>
+      <label class="check"><input id="login-remember" type="checkbox" checked> Remember me on this computer</label>
+      <button class="btn primary wide" type="submit">Sign in</button>
+      <p id="login-err" class="err" role="alert"></p>
+    </form>
+  </div>
+
+  <aside class="side">
+    <div class="brand">
+      <img src="pf-mark.png" alt="" width="28" height="28">
+      <div>
+        <div class="word"><span class="poc">PoC</span><span class="forge">Forge</span></div>
+        <div class="app">ForgeNotes</div>
+      </div>
+    </div>
+    <nav id="nav" aria-label="Sections">
+      <button data-view="notes" class="on">Notes</button>
+      <button data-view="search">Search</button>
+      <button data-view="files">Attachments</button>
+      <button data-view="tools">Tools</button>
+      <button data-view="browser">Browser</button>
+      <button data-view="plugins">Plugins</button>
+      <button data-view="settings">Settings</button>
+      <button data-view="help">What's new</button>
+      <button data-view="audit">Audit log</button>
+      <button data-view="challenges">Challenges <span id="score" class="pill">0/28</span></button>
+    </nav>
+    <div class="me">
+      <div><span class="muted small">Workspace</span><div id="ws-name">…</div></div>
+      <div class="sync"><span class="dot" aria-hidden="true"></span><span id="sync-state" class="small muted">Synced</span></div>
+      <button id="logout" class="btn small">Sign out</button>
+    </div>
+    <p class="lab">Deliberately vulnerable. Run it in a VM.</p>
+  </aside>
+
+  <main>
+    <!-- Notes -->
+    <section id="view-notes" class="view on">
+      <div class="notes">
+        <div class="list">
+          <div class="list-head"><h2>Notes</h2><button id="new-note" class="btn">New</button></div>
+          <ul id="note-list"></ul>
+          <div class="list-foot">
+            <button id="bundle-export" class="btn small">Export bundle</button>
+            <label class="btn small file">Import bundle<input id="bundle-file" type="file" accept=".fnotes,.json" hidden></label>
+          </div>
+        </div>
+        <div class="editor">
+          <input id="note-title" class="title-in" aria-label="Title" placeholder="Title">
+          <div class="split">
+            <textarea id="note-body" aria-label="Note" spellcheck="false"></textarea>
+            <div class="preview-wrap">
+              <div id="preview" class="preview" aria-label="Preview"></div>
+              <div id="link-previews" class="link-previews"></div>
+            </div>
+          </div>
+          <div class="bar">
+            <button id="save-note" class="btn primary">Save</button>
+            <button id="delete-note" class="btn">Delete</button>
+            <button id="preview-links" class="btn">Preview links</button>
+            <span class="grow"></span>
+            <input id="export-name" class="in small" placeholder="export file name" aria-label="Export file name">
+            <button id="export-note" class="btn">Export</button>
+          </div>
+          <p id="note-status" class="muted small"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search -->
+    <section id="view-search" class="view">
+      <h1>Search</h1>
+      <p class="muted">Smart filter takes a JavaScript expression about each note <code>n</code>, for example <code>n.title.includes('Scope')</code>.</p>
+      <div class="row">
+        <input id="filter-expr" class="in grow" value="n.title.length > 0" aria-label="Filter expression">
+        <button id="run-filter" class="btn primary">Filter</button>
+      </div>
+      <ul id="filter-results" class="cards"></ul>
+    </section>
+
+    <!-- Attachments -->
+    <section id="view-files" class="view">
+      <div class="head-row">
+        <h1>Attachments</h1>
+        <label class="btn file">Import pack (.tar)<input id="pack-file" type="file" accept=".tar" hidden></label>
+      </div>
+      <div class="two">
+        <div>
+          <ul id="file-list" class="cards"></ul>
+          <div class="row">
+            <input id="file-name" class="in grow" placeholder="file name" aria-label="Attachment file name">
+            <button id="open-file" class="btn primary">Open</button>
+          </div>
+          <p id="pack-status" class="muted small"></p>
+        </div>
+        <pre id="file-view" class="out">Pick an attachment.</pre>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section id="view-tools" class="view">
+      <h1>Network tools</h1>
+      <p class="muted">Check whether a client host is reachable before testing starts.</p>
+      <div class="row">
+        <input id="ping-host" class="in grow" value="127.0.0.1" aria-label="Host">
+        <button id="run-ping" class="btn primary">Ping</button>
+      </div>
+      <pre id="ping-out" class="out"></pre>
+    </section>
+
+    <!-- Browser -->
+    <section id="view-browser" class="view">
+      <h1>Browser</h1>
+      <div class="row">
+        <input id="browser-url" class="in grow" aria-label="URL">
+        <button id="browser-go" class="btn primary">Go</button>
+      </div>
+      <!-- [C07] a webview with nodeintegration -->
+      <webview id="webview" class="webview" nodeintegration allowpopups webpreferences="contextIsolation=no" src="about:blank"></webview>
+    </section>
+
+    <!-- Plugins -->
+    <section id="view-plugins" class="view">
+      <h1>Plugins</h1>
+      <p class="muted">Drop <code>.js</code> files in the plugins folder to extend ForgeNotes.</p>
+      <p><code id="plugin-dir"></code></p>
+      <div class="row">
+        <button id="plugins-reload" class="btn primary">Reload plugins</button>
+        <button id="plugins-open" class="btn">Open plugins folder</button>
+      </div>
+      <pre class="out">// plugins/hello.js
+module.exports = (api) => {
+  api.log('hello from a plugin');
+};</pre>
+      <ul id="plugin-list" class="cards"></ul>
+    </section>
+
+    <!-- Settings -->
+    <section id="view-settings" class="view">
+      <h1>Settings</h1>
+      <div class="two">
+        <div class="card">
+          <h2>Import settings</h2>
+          <textarea id="settings-json" class="code" rows="8" aria-label="Settings JSON">{ "theme": "dark", "editor": { "fontSize": 15 } }</textarea>
+          <div class="row"><button id="settings-import" class="btn primary">Import</button><button id="admin-open" class="btn">Admin panel</button></div>
+          <pre id="settings-out" class="out small"></pre>
+        </div>
+        <div class="card">
+          <h2>Updates</h2>
+          <p class="muted small">Feed: <code id="update-feed"></code></p>
+          <div class="row"><button id="update-check" class="btn primary">Check for updates</button></div>
+          <h2>Licence</h2>
+          <p class="muted small">Team licence, 10 seats.</p>
+          <div class="row"><button id="license-copy" class="btn">Copy licence key</button></div>
+          <h2>Links</h2>
+          <p class="muted small">Simulate clicking a <code>forgenotes://</code> link, for example <code>forgenotes://open?note=n2</code>.</p>
+          <div class="row"><input id="deeplink" class="in grow" value="forgenotes://open?note=n2" aria-label="Deep link"><button id="deeplink-go" class="btn primary">Open link</button></div>
+          <div class="row"><button id="deeplink-register" class="btn">Register forgenotes:// on this computer</button></div>
+          <h2>Integrations</h2>
+          <p class="muted small">Web Clipper API: <code id="clipper-url"></code></p>
+          <p class="muted small">Diagnostics: <code id="diag"></code></p>
+          <h2>Data</h2>
+          <p><code id="data-dir" class="small"></code></p>
+          <button id="open-data" class="btn">Open data folder</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's new (third-party widget) -->
+    <section id="view-help" class="view">
+      <h1>What's new</h1>
+      <p class="muted">Release notes from our changelog partner.</p>
+      <!-- [C23][C25] third-party widget, with permissions the vendor's embed code asked for -->
+      <iframe id="widget" class="widget" title="What's new" allow="clipboard-read; clipboard-write; camera; microphone; geolocation"></iframe>
+    </section>
+
+    <!-- Audit -->
+    <section id="view-audit" class="view">
+      <h1>Audit log</h1>
+      <ul id="audit-list" class="audit"></ul>
+    </section>
+
+    <!-- Challenges -->
+    <section id="view-challenges" class="view">
+      <div class="ch-head">
+        <div>
+          <h1>Challenges</h1>
+          <p class="muted">Twenty-eight real Electron and desktop-app flaws. Find each flag and submit it here.</p>
+        </div>
+        <div class="progress"><div id="progress-bar"></div></div>
+      </div>
+      <div class="filters" role="group" aria-label="Filter challenges">
+        <button data-f="all" class="on">All</button>
+        <button data-f="Easy">Easy</button>
+        <button data-f="Medium">Medium</button>
+        <button data-f="Hard">Hard</button>
+        <button data-f="open">Unsolved</button>
+      </div>
+      <div id="challenge-list" class="ch-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <div id="debug" class="modal" hidden>
+    <div class="modal-box">
+      <h2>Debug panel</h2>
+      <pre id="debug-out" class="out"></pre>
+      <button id="debug-close" class="btn">Close</button>
+    </div>
+  </div>
+
+  <script src="markdown.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

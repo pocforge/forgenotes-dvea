@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ForgeNotes sync worker</title>
+</head>
+<body>
+  <!--
+    Hidden background window that pushes changes to ForgeCloud. main.js sets
+    window.SYNC_TOKEN and calls queueSync() by building JavaScript strings (C24).
+  -->
+  <script>
+    window.SYNC_TOKEN = null;
+    const queue = [];
+    function queueSync(title) {
+      queue.push({ title: title, at: Date.now() });
+      if (queue.length > 50) queue.shift();
+      return queue.length;
+    }
+  </script>
+</body>
+</html>
