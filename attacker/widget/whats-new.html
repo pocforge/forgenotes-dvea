@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>What's new</title>
+  <style>
+    body { margin: 0; padding: 20px; background: #141823; color: #e8ecf0; font: 14px/1.6 system-ui, "Segoe UI", sans-serif; }
+    h2 { margin: 0 0 8px; font-size: 16px; font-weight: 500; }
+    ul { margin: 0 0 12px; padding-left: 18px; }
+    a { color: #ffb08a; }
+    .vendor { color: #9aa3b2; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <!--
+    Third-party "What's new" widget from ChangelogHQ, served from another origin
+    (http://127.0.0.1:41415). Treat this file as attacker-controlled: a compromised
+    vendor can change it at any time.
+  -->
+  <h2>What's new in ForgeNotes 1.0</h2>
+  <ul>
+    <li>Web Clipper: save pages from your browser</li>
+    <li>Attachment packs (.tar) and note bundles (.fnotes)</li>
+    <li>Link previews in the editor</li>
+  </ul>
+  <p><a href="#" id="docs">Read the release notes</a></p>
+  <p class="vendor">Powered by ChangelogHQ</p>
+  <script>
+    // Normal widget behaviour: ask the host page to resize the frame and open links.
+    parent.postMessage({ cmd: 'resize', height: document.body.scrollHeight }, '*');
+    document.getElementById('docs').addEventListener('click', (e) => {
+      e.preventDefault();
+      parent.postMessage({ cmd: 'open-link', url: 'https://pocforge.com/research/electron-pt-threat-model-architecture/' }, '*');
+    });
+    // Replies from the host page land here.
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.cmd === 'diagnostics') console.log('host replied', e.data);
+    });
+  </script>
+</body>
+</html>
