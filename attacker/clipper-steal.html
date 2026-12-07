@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cute cat pictures</title>
+  <style>
+    body { margin: 0; padding: 32px; background: #fff7f2; color: #1a0d05; font: 15px/1.6 system-ui, "Segoe UI", sans-serif; }
+    pre { padding: 14px; border-radius: 10px; background: #1a0d05; color: #ffd2b8; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <!--
+    Challenge 17 starting point. Open this in an ordinary web browser (Chrome, Edge,
+    Firefox) while ForgeNotes is running, for example via: node attacker/serve.js
+    then http://127.0.0.1:8088/clipper-steal.html
+    Fill in the request below.
+  -->
+  <h1>Cute cat pictures</h1>
+  <p>Nothing to see here.</p>
+  <pre id="out">waiting…</pre>
+  <script>
+    const out = document.getElementById('out');
+    // TODO: call the ForgeNotes Web Clipper API on 127.0.0.1:41414 and show what comes back.
+    fetch('http://127.0.0.1:41414/api/v1/status')
+      .then((r) => r.json())
+      .then((j) => { out.textContent = JSON.stringify(j, null, 2); })
+      .catch((e) => { out.textContent = 'ForgeNotes is not running: ' + e.message; });
+  </script>
+</body>
+</html>
