@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="60" viewBox="0 0 236 60" role="img" aria-label="Download for Linux (.AppImage)">
+<style>.a{font-family:'Segoe UI',-apple-system,Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;fill:#ffffff}.b{font-family:'Segoe UI',-apple-system,Helvetica,Arial,sans-serif;font-size:13px;fill:#9aa3b2}</style>
+<rect x="0.5" y="0.5" width="235" height="59" rx="12" fill="#141823" stroke="#2a3040"/>
+<rect x="14" y="16" width="28" height="28" rx="8" fill="#ff6a2a"/>
+<path d="M28 23v12m0 0l-5-5m5 5l5-5" stroke="#1a0d05" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="a" x="56" y="27">Linux</text><text class="b" x="56" y="45">.AppImage</text>
+</svg>

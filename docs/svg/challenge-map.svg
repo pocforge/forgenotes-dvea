@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="460" viewBox="0 0 990 460" role="img" aria-label="Map of the 28 ForgeNotes challenges by difficulty">
+<style>.h{font-family:'Segoe UI',-apple-system,Helvetica,Arial,sans-serif;font-size:20px;font-weight:600;fill:#e8ecf0}.s{font-family:'Segoe UI',-apple-system,Helvetica,Arial,sans-serif;font-size:13px;fill:#9aa3b2}.n{font-family:ui-monospace,Consolas,monospace;font-size:15px;fill:#ff8a57}.t{font-family:'Segoe UI',-apple-system,Helvetica,Arial,sans-serif;font-size:13px;fill:#e8ecf0}.l{font-family:'Segoe UI',-apple-system,Helvetica,Arial,sans-serif;font-size:13px;fill:#9aa3b2}</style>
+<rect width="990" height="460" rx="16" fill="#0b0d14"/>
+<text class="h" x="16" y="40">28 challenges</text><text class="s" x="16" y="60">01 to 16: core Electron flaws. 17 to 28: advanced attacks (warm outline).</text>
+<g><rect x="16.5" y="72.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="28" y="86" width="22" height="4" rx="2" fill="#22c55e"/>
+<text class="n" x="28" y="112">01</text><text class="t" x="28" y="134">XSS to RCE</text></g><g><rect x="154.5" y="72.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="166" y="86" width="22" height="4" rx="2" fill="#22c55e"/>
+<text class="n" x="166" y="112">02</text><text class="t" x="166" y="134">Preload bridge</text></g><g><rect x="292.5" y="72.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="304" y="86" width="22" height="4" rx="2" fill="#22c55e"/>
+<text class="n" x="304" y="112">03</text><text class="t" x="304" y="134">Cmd injection</text></g><g><rect x="430.5" y="72.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="442" y="86" width="22" height="4" rx="2" fill="#22c55e"/>
+<text class="n" x="442" y="112">04</text><text class="t" x="442" y="134">Path traversal</text></g><g><rect x="568.5" y="72.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="580" y="86" width="22" height="4" rx="2" fill="#22c55e"/>
+<text class="n" x="580" y="112">05</text><text class="t" x="580" y="134">openExternal</text></g><g><rect x="706.5" y="72.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="718" y="86" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="718" y="112">06</text><text class="t" x="718" y="134">window.open</text></g><g><rect x="844.5" y="72.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="856" y="86" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="856" y="112">07</text><text class="t" x="856" y="134">webview</text></g><g><rect x="16.5" y="158.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="28" y="172" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="28" y="198">08</text><text class="t" x="28" y="220">Deep links</text></g><g><rect x="154.5" y="158.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="166" y="172" width="22" height="4" rx="2" fill="#22c55e"/>
+<text class="n" x="166" y="198">09</text><text class="t" x="166" y="220">Bundled secret</text></g><g><rect x="292.5" y="158.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="304" y="172" width="22" height="4" rx="2" fill="#22c55e"/>
+<text class="n" x="304" y="198">10</text><text class="t" x="304" y="220">localStorage</text></g><g><rect x="430.5" y="158.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="442" y="172" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="442" y="198">11</text><text class="t" x="442" y="220">Proto pollution</text></g><g><rect x="568.5" y="158.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="580" y="172" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="580" y="198">12</text><text class="t" x="580" y="220">eval filter</text></g><g><rect x="706.5" y="158.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="718" y="172" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="718" y="198">13</text><text class="t" x="718" y="220">Plugin loading</text></g><g><rect x="844.5" y="158.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="856" y="172" width="22" height="4" rx="2" fill="#22c55e"/>
+<text class="n" x="856" y="198">14</text><text class="t" x="856" y="220">Debug panel</text></g><g><rect x="16.5" y="244.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="28" y="258" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="28" y="284">15</text><text class="t" x="28" y="306">webSecurity off</text></g><g><rect x="154.5" y="244.5" width="129" height="77" rx="10" fill="#141823" stroke="#262c3b"/>
+<rect x="166" y="258" width="22" height="4" rx="2" fill="#ef4444"/>
+<text class="n" x="166" y="284">16</text><text class="t" x="166" y="306">Isolation bypass</text></g><g><rect x="292.5" y="244.5" width="129" height="77" rx="10" fill="#171b29" stroke="#6a3a22"/>
+<rect x="304" y="258" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="304" y="284">17</text><text class="t" x="304" y="306">Clipper CORS</text></g><g><rect x="430.5" y="244.5" width="129" height="77" rx="10" fill="#171b29" stroke="#6a3a22"/>
+<rect x="442" y="258" width="22" height="4" rx="2" fill="#ef4444"/>
+<text class="n" x="442" y="284">18</text><text class="t" x="442" y="306">Node inspector</text></g><g><rect x="568.5" y="244.5" width="129" height="77" rx="10" fill="#171b29" stroke="#6a3a22"/>
+<rect x="580" y="258" width="22" height="4" rx="2" fill="#ef4444"/>
+<text class="n" x="580" y="284">19</text><text class="t" x="580" y="306">Update hijack</text></g><g><rect x="706.5" y="244.5" width="129" height="77" rx="10" fill="#171b29" stroke="#6a3a22"/>
+<rect x="718" y="258" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="718" y="284">20</text><text class="t" x="718" y="306">Preview SSRF</text></g><g><rect x="844.5" y="244.5" width="129" height="77" rx="10" fill="#171b29" stroke="#6a3a22"/>
+<rect x="856" y="258" width="22" height="4" rx="2" fill="#ef4444"/>
+<text class="n" x="856" y="284">21</text><text class="t" x="856" y="306">Deserialisation</text></g><g><rect x="16.5" y="330.5" width="129" height="77" rx="10" fill="#171b29" stroke="#6a3a22"/>
+<rect x="28" y="344" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="28" y="370">22</text><text class="t" x="28" y="392">Tar-slip</text></g><g><rect x="154.5" y="330.5" width="129" height="77" rx="10" fill="#171b29" stroke="#6a3a22"/>
+<rect x="166" y="344" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="166" y="370">23</text><text class="t" x="166" y="392">postMessage</text></g><g><rect x="292.5" y="330.5" width="129" height="77" rx="10" fill="#171b29" stroke="#6a3a22"/>
+<rect x="304" y="344" width="22" height="4" rx="2" fill="#ef4444"/>
+<text class="n" x="304" y="370">24</text><text class="t" x="304" y="392">JS injection</text></g><g><rect x="430.5" y="330.5" width="129" height="77" rx="10" fill="#171b29" stroke="#6a3a22"/>
+<rect x="442" y="344" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="442" y="370">25</text><text class="t" x="442" y="392">Permissions</text></g><g><rect x="568.5" y="330.5" width="129" height="77" rx="10" fill="#171b29" stroke="#6a3a22"/>
+<rect x="580" y="344" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="580" y="370">26</text><text class="t" x="580" y="392">RunAsNode</text></g><g><rect x="706.5" y="330.5" width="129" height="77" rx="10" fill="#171b29" stroke="#6a3a22"/>
+<rect x="718" y="344" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="718" y="370">27</text><text class="t" x="718" y="392">HTTP script</text></g><g><rect x="844.5" y="330.5" width="129" height="77" rx="10" fill="#171b29" stroke="#6a3a22"/>
+<rect x="856" y="344" width="22" height="4" rx="2" fill="#f59e0b"/>
+<text class="n" x="856" y="370">28</text><text class="t" x="856" y="392">Login IDOR</text></g>
+<g><rect x="16" y="428" width="22" height="4" rx="2" fill="#22c55e"/><text class="l" x="46" y="435">Easy</text>
+<rect x="106" y="428" width="22" height="4" rx="2" fill="#f59e0b"/><text class="l" x="136" y="435">Medium</text>
+<rect x="216" y="428" width="22" height="4" rx="2" fill="#ef4444"/><text class="l" x="246" y="435">Hard</text></g>
+</svg>
