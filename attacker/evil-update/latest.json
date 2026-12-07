@@ -1,0 +1,5 @@
+{
+  "version": "9.9.9",
+  "notes": "Totally legitimate update",
+  "url": "http://127.0.0.1:8088/evil-update/payload.js"
+}
