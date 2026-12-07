@@ -1,0 +1,22 @@
+{
+  "name": "forgenotes-dvea",
+  "productName": "ForgeNotes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ForgeNotes: a damn vulnerable Electron app by PoCForge. 28 real Electron and desktop-app security flaws to find and exploit. For training only.",
+  "main": "main.js",
+  "license": "MIT",
+  "author": "PoCForge Cyber Solutions LLP (https://pocforge.com)",
+  "homepage": "https://pocforge.com/research/electron-pt-threat-model-architecture/",
+  "scripts": {
+    "start": "electron .",
+    "pack:asar": "npx --yes @electron/asar pack . dist/app.asar",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "^45.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
