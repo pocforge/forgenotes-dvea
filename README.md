@@ -1,3 +1,5 @@
+![ForgeNotes: a damn vulnerable Electron app by PoCForge](docs/banner.png)
+
 # ForgeNotes: a damn vulnerable Electron app
 
 > **Deliberately vulnerable.** ForgeNotes contains real, exploitable flaws, including code execution on the machine that runs it. Run it only in a throwaway virtual machine, never on a work laptop, and never package or ship any of its code.
