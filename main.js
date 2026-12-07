@@ -37,7 +37,7 @@ let PAYLOAD_URL = null; // set once the data folder exists
 const OFFICIAL_FEED = DEFAULTS.updateFeed;
 
 let settings = JSON.parse(JSON.stringify(DEFAULTS));
-let currentWorkspace = 'pallavi';
+let currentWorkspace = 'analyst';
 let pluginState = [];
 const oneShot = { filter: false, session: false };
 

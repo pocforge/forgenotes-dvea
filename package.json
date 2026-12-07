@@ -1,7 +1,7 @@
 {
   "name": "forgenotes-dvea",
   "productName": "ForgeNotes",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "ForgeNotes: a damn vulnerable Electron app by PoCForge. 28 real Electron and desktop-app security flaws to find and exploit. For training only.",
   "main": "main.js",

@@ -69,7 +69,7 @@ Pushing a tag such as `v1.0.2` makes GitHub Actions build every installer and pu
 
 | Step | What to do |
 |:---:|---|
-| **1** | **Sign in** as `pallavi`. The app has "remembered" the password for you, which is itself a finding. |
+| **1** | **Sign in** as `analyst`. The app has "remembered" the password for you, which is itself a finding. |
 | **2** | **Open Challenges** in the sidebar and pick one. Filter by Easy, Medium or Hard. Each card has a goal and a hint. |
 | **3** | **Find the flag** (`PFLAB{…}`), paste it into the card, and press Submit. Solving a card unlocks how to fix that flaw. |
 
@@ -209,7 +209,7 @@ Everything listens on 127.0.0.1 only.
 
 ## Learn alongside the research series
 
-Each challenge maps to a post in the [PoCForge Electron security series](https://pocforge.com/research/electron-pt-threat-model-architecture/) by [Pallavi Rathore](https://pocforge.com/team/#pallavi-rathore):
+Each challenge maps to a post in the [PoCForge Electron security series](https://pocforge.com/research/electron-pt-threat-model-architecture/):
 
 | Post | Challenges |
 |---|---|
