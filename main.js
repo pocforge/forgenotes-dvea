@@ -33,7 +33,7 @@ let remembered = null; // session.json
 const audit = [];
 const INDEX_FILE = path.join(__dirname, 'src', 'index.html');
 const INDEX_URL = pathToFileURL(INDEX_FILE).href;
-const PAYLOAD_URL = pathToFileURL(path.join(__dirname, 'attacker', 'payload.html')).href;
+let PAYLOAD_URL = null; // set once the data folder exists
 const OFFICIAL_FEED = DEFAULTS.updateFeed;
 
 let settings = JSON.parse(JSON.stringify(DEFAULTS));
@@ -363,7 +363,7 @@ function registerIpc() {
 
   // app info, audit, scoreboard
   ipcMain.handle('app:info', () => ({
-    data: P.base, attachments: P.attachments, exports: P.exports, plugins: P.plugins, payloadUrl: PAYLOAD_URL,
+    data: P.base, attacker: P.attacker, packaged: app.isPackaged, attachments: P.attachments, exports: P.exports, plugins: P.plugins, payloadUrl: PAYLOAD_URL,
     widgetUrl: `http://127.0.0.1:${cloud.PORT}/widget/whats-new.html`, clipperPort: companion.PORT,
     updateFeed: settings.updateFeed, version: app.getVersion(), inspector: settings.diagnostics.inspector ? settings.diagnostics.inspectorPort : null,
   }));
@@ -403,8 +403,9 @@ if (!app.requestSingleInstanceLock()) {
   app.on('open-url', (e, url) => { e.preventDefault(); if (mainWin) handleDeepLink(url); });
 
   app.whenReady().then(() => {
-    const r = vault.init(path.join(app.getPath('userData'), 'forgenotes-lab'));
+    const r = vault.init(path.join(app.getPath('userData'), 'forgenotes-lab'), path.join(__dirname, 'attacker'));
     P = r.p;
+    PAYLOAD_URL = pathToFileURL(path.join(P.attacker, 'payload.html')).href;
     STATE = r.state;
     remembered = JSON.parse(fs.readFileSync(P.session, 'utf8'));
 
@@ -419,7 +420,7 @@ if (!app.requestSingleInstanceLock()) {
       log('diagnostics', `Node inspector listening on 127.0.0.1:${settings.diagnostics.inspectorPort}`);
     }
 
-    cloud.start(__dirname, { flags: STATE.flags, log });
+    cloud.start(__dirname, { flags: STATE.flags, log, attackerDir: P.attacker });
     companion.start({
       listNotes: () => notesFor(currentWorkspace),
       addNote: (n) => saveNote(currentWorkspace, { id: `c${Date.now().toString(36)}`, ...n }),

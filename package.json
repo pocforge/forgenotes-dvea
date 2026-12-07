@@ -6,17 +6,113 @@
   "description": "ForgeNotes: a damn vulnerable Electron app by PoCForge. 28 real Electron and desktop-app security flaws to find and exploit. For training only.",
   "main": "main.js",
   "license": "MIT",
-  "author": "PoCForge Cyber Solutions LLP (https://pocforge.com)",
+  "author": {
+    "name": "PoCForge Cyber Solutions LLP",
+    "email": "info@pocforge.com",
+    "url": "https://pocforge.com"
+  },
   "homepage": "https://pocforge.com/research/electron-pt-threat-model-architecture/",
   "scripts": {
     "start": "electron .",
+    "test": "node --test",
     "pack:asar": "npx --yes @electron/asar pack . dist/app.asar",
-    "test": "node --test"
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win nsis msi --publish never",
+    "dist:mac": "electron-builder --mac dmg --publish never",
+    "dist:linux": "electron-builder --linux AppImage deb --publish never"
   },
   "devDependencies": {
-    "electron": "^45.3.0"
+    "electron": "^45.3.0",
+    "electron-builder": "^26.0.0"
   },
   "engines": {
     "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pocforge/forgenotes-dvea.git"
+  },
+  "build": {
+    "appId": "com.pocforge.forgenotes",
+    "productName": "ForgeNotes",
+    "copyright": "Copyright \u00a9 2026 PoCForge Cyber Solutions LLP",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "src/**/*",
+      "lib/**/*",
+      "config/**/*",
+      "cloud/**/*",
+      "attacker/**/*"
+    ],
+    "asar": true,
+    "protocols": [
+      {
+        "name": "ForgeNotes link",
+        "schemes": [
+          "forgenotes"
+        ]
+      }
+    ],
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "msi",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "ForgeNotes (vulnerable lab)"
+    },
+    "msi": {
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "ForgeNotes (vulnerable lab)"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.png",
+      "identity": null
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development",
+      "icon": "build/icon.png",
+      "maintainer": "PoCForge <info@pocforge.com>",
+      "synopsis": "A damn vulnerable Electron app for security training"
+    }
   }
 }

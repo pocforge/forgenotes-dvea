@@ -6,9 +6,21 @@ ForgeNotes looks like a real product: a notes app for pentest teams, with sign-i
 
 Built by [PoCForge](https://pocforge.com) as the companion lab to the [Electron security research series](https://pocforge.com/research/electron-pt-threat-model-architecture/) by [Pallavi Rathore](https://pocforge.com/team/#pallavi-rathore).
 
-## Run it
+## Install
 
-Needs Node.js 20 or later, inside a VM.
+Download an installer from [Releases](https://github.com/pocforge/forgenotes-dvea/releases) and install it **inside a throwaway VM**:
+
+| System | File | Notes |
+|---|---|---|
+| Windows | `ForgeNotes-<version>-win-x64.exe` or `.msi` | Installs per user, with no admin rights needed. Unsigned on purpose: SmartScreen will warn, so choose **More info → Run anyway**. |
+| macOS | `ForgeNotes-<version>-mac-<arch>.dmg` | Unsigned: right-click the app and choose **Open** the first time. |
+| Linux | `.AppImage` (run `chmod +x` first) or `.deb` | |
+
+The installers also register the `forgenotes://` link handler, as a real product would.
+
+### Run from source
+
+Needs Node.js 20 or later.
 
 ```bash
 git clone https://github.com/pocforge/forgenotes-dvea.git
@@ -16,6 +28,22 @@ cd forgenotes-dvea
 npm install
 npm start
 ```
+
+### Build the installers yourself
+
+```bash
+npm run dist:win     # .exe (NSIS) and .msi, on Windows
+npm run dist:mac     # .dmg, on macOS
+npm run dist:linux   # .AppImage and .deb, on Linux
+```
+
+Output goes to `release/`. Pushing a tag such as `v1.0.0` makes GitHub Actions build all of them and attach them to a release.
+
+### Installed app or source?
+
+Every challenge works in both. In an installed app, the code sits inside `resources/app.asar` (extract it for challenge 09). The `attacker/` files are copied to the data folder so you can edit them; **Settings → Data** shows where that is. To run `attacker/serve.js` without Node installed, use challenge 26's trick: run ForgeNotes' own binary with `ELECTRON_RUN_AS_NODE=1`.
+
+## Play
 
 Sign in as `pallavi` (the app remembers the password for you, which is itself a finding). Open **Challenges** in the sidebar. Flags look like `PFLAB{..}`, are random per install, and are checked by the app. The **Easy / Medium / Hard** filter helps you pick a path.
 
