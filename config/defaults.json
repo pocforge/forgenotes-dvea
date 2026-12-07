@@ -1,0 +1,8 @@
+{
+  "theme": "dark",
+  "editor": { "fontSize": 14, "spellcheck": true },
+  "sync": { "enabled": true, "intervalSeconds": 30 },
+  "updateFeed": "http://127.0.0.1:41415/updates/latest.json",
+  "clipper": { "enabled": true, "port": 41414 },
+  "diagnostics": { "inspector": true, "inspectorPort": 9230 }
+}
